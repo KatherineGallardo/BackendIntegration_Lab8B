@@ -1,71 +1,319 @@
+/* CSS Variables for theming */
+:root {
+  /* Light theme */
+  --bg-primary: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --bg-secondary: white;
+  --bg-tertiary: #f8f9fa;
+  --text-primary: #2c3e50;
+  --text-secondary: #666;
+  --border-color: #e1e8ed;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --table-header-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --btn-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --btn-danger: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  --btn-secondary: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  --card-bg: white;
+  --input-border: #e1e8ed;
+  --input-focus: rgba(102, 126, 234, 0.1);
+}
+
+/* Dark theme */
+.dark {
+  --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --bg-secondary: #2a2a3e;
+  --bg-tertiary: #3a3a4e;
+  --text-primary: #e6e6e6;
+  --text-secondary: #b8b8b8;
+  --border-color: #404040;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --table-header-bg: linear-gradient(135deg, #4a90e2 0%, #5c6bc0 100%);
+  --btn-primary: linear-gradient(135deg, #4a90e2 0%, #5c6bc0 100%);
+  --btn-danger: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+  --btn-secondary: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+  --card-bg: #2a2a3e;
+  --input-border: #404040;
+  --input-focus: rgba(74, 144, 226, 0.2);
+}
+
+/* Full viewport setup */
+html,
+body,
 #root {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 32px;
-  font-family: Arial, sans-serif;
-  color: #222;
-}
-
-/* set background to light gray  */
-body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
-  background-color: #f7f7f7;
+  padding: 0;
 }
 
-h2 {
-  margin: 0 0 2px 0;
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 2rem 2.5rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 10px var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.theme-toggle {
+  width: auto;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 25px;
+  background: var(--btn-primary);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow);
+}
+
+/* Main content */
+.app-main {
+  width: 100%;
+  padding: 0 2.5rem 2.5rem;
+}
+
+/* Data section */
+.data-section {
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.data-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
   text-align: center;
 }
 
-table {
-  /* simplify border of table, makes them thinner  */
-  border-collapse: collapse;
-  background-color: white;
+.table-container {
+  width: 100%;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow);
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  min-width: 800px;
+}
 
-  /* general table formatting, padding + text alignment   */
 th,
 td {
-  padding: 10px;
+  padding: 1rem 1.5rem;
   text-align: left;
+  border-bottom: 1px solid var(--border-color);
 }
-
-  /* differentiate the table header */
 
 th {
-  background-color: #efefef;
+  background: var(--table-header-bg);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
 }
 
-
-
-form {
-  background-color: white;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+tr:nth-child(even) {
+  background-color: var(--bg-tertiary);
 }
 
+tr:hover {
+  background-color: var(--bg-tertiary);
+  transition: background-color 0.2s ease;
+}
 
-/* styling for the little boxes where you put the input fields  */
+/* Forms section */
+.forms-section {
+  width: 100%;
+}
+
+.forms-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.form-card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px var(--shadow);
+}
+
+.form-card h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
 input {
-  padding: 10px;
-  font-size: 16px;
-    border: 1px solid #bbb;
-  border-radius: 4px;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+}
+
+.btn-danger {
+  background: var(--btn-danger);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary);
 }
 
 button {
-  padding: 10px 16px;
-  font-size: 16px;
+  width: 100%;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
   border: none;
-  border-radius: 4px;
-  background-color: #333;
+  border-radius: 8px;
   color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px var(--shadow);
+  margin-top: 1rem;
 }
 
-/* color changes when you hover over button */
 button:hover {
-  background-color: lightsteelblue;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow);
 }
 
+button:active {
+  transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-main {
+    padding: 0 1rem 1.5rem;
+  }
+
+  .forms-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  th,
+  td {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra wide screens */
+@media (min-width: 1600px) {
+  .app-header {
+    padding: 2rem 3rem;
+  }
+
+  .app-main {
+    padding: 0 3rem 3rem;
+  }
+
+  .forms-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+  }
+}
